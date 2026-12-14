@@ -1,0 +1,28 @@
+{
+  "slug": "Tornado",
+  "name": "Tornado Filter Unit",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/Tornado",
+  "manualUrl": "https://github.com/warrior-audio-labs/Tornado",
+  "sourceUrl": "https://github.com/warrior-audio-labs/Tornado",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "Tornado",
+      "name": "Tornado Filter Unit",
+      "description": "Accessible dual morphing multimode filters with 16-program FX, dual ADSRs, per-filter LFOs and a 64-step filter sequencer for RackAccess.",
+      "tags": [
+        "Effect",
+        "Filter",
+        "Sequencer",
+        "Utility"
+      ]
+    }
+  ]
+}
