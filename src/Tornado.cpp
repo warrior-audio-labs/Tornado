@@ -133,6 +133,7 @@ struct Tornado : Module {
 		// Appended after the frozen list (append-only per Control Spec):
 		// read-only speakable transport status for blind sequencing.
 		STATUS_PARAM,
+		BYPASS_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -530,6 +531,7 @@ struct Tornado : Module {
 		configParam(CV_AMOUNT_PARAM, -1.f, 1.f, 0.f, "Assignable CV Amount", " %", 0.f, 100.f);
 		configParam(MASTER_VOLUME_PARAM, 0.f, 1.f, 1.f, "Master Volume", " %", 0.f, 100.f);
 		configParam<StatusQuantity>(STATUS_PARAM, 0.f, 1.f, 0.f, "Sequencer Status");
+		configSwitch(BYPASS_PARAM, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 
 		auto setLog = [this](int pid, float lo, float hi, int mode) {
 			if (auto* q = dynamic_cast<LogQuantity*>(getParamQuantity(pid))) {
@@ -873,6 +875,15 @@ struct Tornado : Module {
 		float dryL = tSan(inLraw * 0.2f);
 		float dryR = tSan(inRraw * 0.2f);
 
+		if (paramVal(BYPASS_PARAM) > 0.5f) {
+			// Global dry-through bypass: original unaffected audio passes through to outputs.
+			outputs[OUT_LEFT].setVoltage(tClampf(tSan(inLraw), -10.f, 10.f));
+			outputs[OUT_RIGHT].setVoltage(tClampf(tSan(inRraw), -10.f, 10.f));
+			outputs[OUT_CV_L].setVoltage(0.f);
+			outputs[OUT_CV_R].setVoltage(0.f);
+			return;
+		}
+
 		// --- Noise ---
 		float noiseVol = tClamp01(paramVal(NOISE_LEVEL_PARAM) + addNoise);
 		float metalAmt = tClamp01(addMetal);
@@ -1182,6 +1193,7 @@ struct TornadoWidget : ModuleWidget {
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(50.f, 298.f), module, Tornado::CV_DEST_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(140.f, 298.f), module, Tornado::CV_AMOUNT_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(230.f, 298.f), module, Tornado::MASTER_VOLUME_PARAM));
+		addParam(createParamCentered<CKSS>(Vec(275.f, 298.f), module, Tornado::BYPASS_PARAM));
 		addInput(createInputCentered<PJ301MPort>(Vec(320.f, 298.f), module, Tornado::IN_LEFT));
 		addInput(createInputCentered<PJ301MPort>(Vec(410.f, 298.f), module, Tornado::IN_RIGHT));
 		addInput(createInputCentered<PJ301MPort>(Vec(500.f, 298.f), module, Tornado::IN_F1_CV));

@@ -55,6 +55,7 @@
 <text x="16.91" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">CV Destination</text>
 <text x="47.34" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">CV Amount</text>
 <text x="77.78" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">Master Volume</text>
+<text x="93.10" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">Bypass</text>
 <text x="108.21" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">Left Input</text>
 <text x="138.64" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">Right Input</text>
 <text x="169.08" y="94.35" font-family="Arial, sans-serif" font-size="1.85" fill="#d7dde2" text-anchor="middle">Filter 1 CV In</text>
